@@ -1,0 +1,233 @@
+/* The panel of "How BLE works" and "How RFID works". */
+
+#walk-panel {
+  position: fixed;
+  right: 24px;
+  top: 76px;
+  width: min(380px, 34vw);
+  max-height: calc(100% - 178px);
+  display: flex;
+  flex-direction: column;
+  background: var(--dark);
+  color: var(--paper);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 10px 0 #0000002b;
+}
+
+#walk-panel h2 {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.15;
+}
+
+/* ---------- Progress bar ---------- */
+
+#walk-progress {
+  display: flex;
+  gap: 4px;
+  margin: 6px 0 8px;
+}
+
+#walk-progress button {
+  flex: 1;
+  height: 24px;
+  background: linear-gradient(var(--dark-soft), var(--dark-soft)) center / 100% 7px
+    no-repeat;
+}
+
+#walk-progress .filled {
+  background-image: linear-gradient(var(--system), var(--system));
+}
+
+.ble {
+  --system: var(--ble);
+}
+
+.rfid {
+  --system: var(--rfid);
+}
+
+/* ---------- Text and picture ---------- */
+
+.step {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 10px 12px 11px;
+  overflow: auto;
+}
+
+.step h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.step p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+#walk-picture {
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 8px;
+  flex: none;
+}
+
+#walk-result {
+  margin: 8px 0 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+#walk-result.wrong {
+  background: #7a2a2a;
+}
+
+#walk-result.right {
+  background: #1f6b43;
+}
+
+/* ---------- Back and Next ---------- */
+
+.step-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.step-buttons button {
+  flex: 1;
+  min-height: 46px;
+  border-radius: 10px;
+  font-weight: 700;
+  background: var(--dark-soft);
+}
+
+.step-buttons #walk-next {
+  flex: 1.6;
+  background: var(--action);
+  color: var(--ink);
+}
+
+.step-buttons button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (min-width: 861px) and (max-height: 760px) {
+  #walk-picture {
+    width: auto;
+    max-width: 100%;
+    max-height: 200px;
+    align-self: center;
+  }
+}
+
+@media (max-width: 860px) {
+  #walk-panel {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 96px;
+    width: auto;
+    max-height: 52%;
+    padding: 12px;
+  }
+
+  #walk-picture {
+    width: auto;
+    max-width: 100%;
+    max-height: 170px;
+    align-self: center;
+  }
+}
+
+@media (max-width: 560px) {
+  #walk-panel {
+    left: 12px;
+    right: 12px;
+    bottom: 80px;
+    max-height: 58%;
+    padding: 10px;
+  }
+
+  #walk-panel h2 {
+    display: none;
+  }
+
+  #walk-progress {
+    margin: 0 0 4px;
+  }
+
+  .step {
+    padding: 8px 10px 9px;
+  }
+
+  .step p {
+    font-size: 14px;
+    line-height: 1.38;
+  }
+
+  #walk-picture {
+    max-height: 130px;
+    margin-top: 8px;
+  }
+
+  #walk-result {
+    margin-top: 6px;
+    padding: 4px 10px;
+    font-size: 14px;
+  }
+
+  .step-buttons {
+    margin-top: 8px;
+  }
+
+  .step-buttons button {
+    min-height: 44px;
+  }
+}
+
+/* ---------- Phones on their side ---------- */
+
+@media (max-height: 480px) {
+  #walk-panel {
+    left: auto;
+    right: 12px;
+    top: 40px;
+    bottom: auto;
+    width: 46vw;
+    max-height: calc(100% - 106px);
+    padding: 8px 10px 10px;
+  }
+
+  #walk-panel h2,
+  #walk-picture {
+    display: none;
+  }
+
+  #walk-progress {
+    margin: 0 0 4px;
+  }
+
+  .step p {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .step-buttons {
+    margin-top: 8px;
+  }
+
+  .step-buttons button {
+    min-height: 40px;
+  }
+}

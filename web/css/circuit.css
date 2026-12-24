@@ -1,0 +1,313 @@
+/* The circuits: the drawing on the left, the buttons and the checks on the right. */
+
+.circuit header::before {
+  display: none;
+}
+
+#circuit-panel {
+  position: fixed;
+  top: 92px;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1320px, calc(100vw - 48px));
+  display: grid;
+  grid-template: 'drawing buttons' auto 'drawing checks' 1fr 'part checks' auto / 1fr 346px;
+  gap: 10px 16px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 8px 0 #0000002b;
+}
+
+/* ---------- Buttons ---------- */
+
+.circuit-buttons {
+  grid-area: buttons;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.circuit-buttons [role='tablist'] {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--dark);
+}
+
+.circuit-buttons button {
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.circuit-buttons [role='tab'] {
+  color: var(--paper);
+}
+
+.circuit-buttons [aria-selected='true'] {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.circuit-buttons #simulate-button {
+  padding: 0 14px;
+  border: 2px solid var(--ink);
+  border-radius: 26px;
+}
+
+/* The triangle of a play button, or a square to stop */
+#simulate-button::before {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 14px;
+  margin-right: 7px;
+  vertical-align: -1px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+#simulate-button[aria-pressed='true'] {
+  background: #2f9e5b;
+  border-color: #2f9e5b;
+  color: #fff;
+}
+
+#simulate-button[aria-pressed='true']::before {
+  height: 12px;
+  clip-path: none;
+}
+
+/* ---------- Drawing ---------- */
+
+#circuit-drawing {
+  grid-area: drawing;
+  min-height: 0;
+  border: 1px solid #cfd8e3;
+  border-radius: 10px;
+  background: #f7f9fb;
+}
+
+#circuit-drawing svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.part {
+  cursor: pointer;
+  outline: none;
+}
+
+.part:hover {
+  filter: brightness(1.08);
+}
+
+.part.selected,
+.part:focus-visible {
+  filter: drop-shadow(0 0 2px #e08a00) drop-shadow(0 0 5px #ffb52e);
+}
+
+.wire {
+  pointer-events: none;
+}
+
+#circuit-part {
+  grid-area: part;
+  margin: 0;
+  min-height: 48px;
+  font-weight: 400;
+}
+
+#circuit-part b {
+  margin-right: 6px;
+}
+
+/* ---------- Simulation ---------- */
+
+.flow,
+.readings {
+  display: none;
+}
+
+.running .flow {
+  display: inline;
+  stroke-dasharray: 5 13;
+  animation: current-flow 0.7s linear infinite;
+}
+
+/* Data comes in short groups. */
+.running .flow.data {
+  stroke-dasharray: 5 7 5 7 5 61;
+  animation: data-flow 1.4s linear infinite;
+}
+
+.running .readings {
+  display: inline;
+  pointer-events: none;
+}
+
+.running .led {
+  animation: blink 0.9s steps(2, jump-none) infinite;
+}
+
+.running .wave {
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+@keyframes current-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+@keyframes data-flow {
+  to {
+    stroke-dashoffset: -90;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ---------- Checks ---------- */
+
+#circuit-checks {
+  grid-area: checks;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+#circuit-checks h2 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+#check-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#check-list li {
+  position: relative;
+  padding: 0 0 10px 28px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+#check-list b {
+  display: block;
+  font-size: 15px;
+}
+
+#check-list span,
+#circuit-note {
+  font-weight: 400;
+}
+
+#check-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #23814a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: center;
+}
+
+#check-list .wrong::before {
+  content: '!';
+  background: #c93a35;
+}
+
+#circuit-note {
+  margin: 2px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #cfd8e3;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* ---------- Tablets and phones: everything below each other ---------- */
+
+@media (max-width: 1100px) {
+  #circuit-panel {
+    display: block;
+    overflow: auto;
+    padding-top: 0;
+  }
+
+  .circuit-buttons {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 10px 0;
+    background: var(--paper);
+  }
+
+  #circuit-drawing {
+    overflow-x: auto;
+  }
+
+  /* On a small screen the drawing keeps its size, and slides sideways. */
+  #circuit-drawing svg {
+    height: auto;
+    min-width: 680px;
+  }
+
+  #circuit-part {
+    margin: 10px 0 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  #circuit-panel {
+    top: 62px;
+    bottom: 78px;
+    width: calc(100vw - 20px);
+    padding: 0 8px 8px;
+  }
+
+  .circuit-buttons button {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 340px) {
+  .circuit-buttons button {
+    padding: 0 5px;
+    font-size: 12px;
+  }
+}
+
+@media (max-height: 480px) {
+  #circuit-panel {
+    top: 38px;
+    bottom: 58px;
+  }
+
+  .circuit-buttons {
+    padding: 6px 0;
+  }
+
+  .circuit-buttons button {
+    min-height: 34px;
+  }
+}

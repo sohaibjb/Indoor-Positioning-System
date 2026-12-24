@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Indoor Positioning System</title>
+    <meta name="description" content="A 3D hall that shows how BLE and RFID find trucks and containers inside a building, where GPS does not reach.">
+
+    <!-- Used when the link is shared -->
+    <meta property="og:title" content="Indoor Positioning System">
+    <meta property="og:description" content="Drive a truck through a 3D hall and see how BLE and RFID find it.">
+    <meta property="og:image" content="preview.png">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/drive.css">
+    <link rel="stylesheet" href="css/walk.css">
+    <link rel="stylesheet" href="css/box.css">
+    <link rel="stylesheet" href="css/circuit.css">
+  </head>
+
+  <body>
+    <canvas
+      id="stage"
+      tabindex="0"
+      aria-label="3D view of a hall with a truck. Drag to turn it."
+    ></canvas>
+
+    <!-- Short texts in the 3D view -->
+    <div id="floating-labels" aria-hidden="true"></div>
+
+    <header>
+      <div>
+        <h1>Indoor Positioning System</h1>
+        <p>Finds trucks<span class="wide-only"> and containers inside a building</span><span class="narrow-only"> indoors</span>, where GPS does not reach.</p>
+      </div>
+
+      <a href="https://github.com/sohaibjb/Indoor-Positioning-System" target="_blank" rel="noopener">Code on GitHub</a>
+    </header>
+
+    <div id="loading">Building the hall…</div>
+
+    <nav aria-label="Views">
+      <button class="view-button" id="view-drive" aria-pressed="false">Drive the truck</button>
+      <button class="view-button" id="view-ble" aria-pressed="false">How BLE works</button>
+      <button class="view-button" id="view-rfid" aria-pressed="false">How RFID works</button>
+      <button class="view-button" id="view-box" aria-pressed="false">Inside the box</button>
+      <button class="view-button" id="view-circuit" aria-pressed="false">The circuits</button>
+    </nav>
+
+    <!-- Drive the truck -->
+    <aside id="drive-panel" aria-label="What the server knows" hidden>
+      <h2>What the server knows <small>simulation</small></h2>
+
+      <div class="maps">
+        <figure class="ble">
+          <canvas id="ble-map" width="400" height="300"></canvas>
+          <figcaption>
+            <b>BLE</b>
+            <span id="ble-result"></span>
+            <small id="ble-error"></small>
+          </figcaption>
+        </figure>
+
+        <figure class="rfid">
+          <canvas id="rfid-map" width="400" height="300"></canvas>
+          <figcaption>
+            <b>RFID</b>
+            <span id="rfid-result"></span>
+            <small id="rfid-time"></small>
+          </figcaption>
+        </figure>
+      </div>
+
+      <p class="legend">White outline: the real container. Signals are simulated.</p>
+      <p id="message" aria-live="polite"></p>
+    </aside>
+
+    <div id="drive-controls" hidden>
+      <button id="fill-button">Fill the hall</button>
+      <button id="calibrate-button">Calibrate</button>
+      <button id="autopilot-button" aria-pressed="false">Autopilot</button>
+    </div>
+
+    <!-- How BLE works, How RFID works -->
+    <aside id="walk-panel" aria-labelledby="walk-name" hidden>
+      <h2 id="walk-name"></h2>
+      <div id="walk-progress"></div>
+
+      <div class="step" aria-live="polite">
+        <h3 id="walk-title"></h3>
+        <p id="walk-text"></p>
+      </div>
+
+      <canvas id="walk-picture" width="640" height="224" aria-hidden="true"></canvas>
+      <p id="walk-result" hidden></p>
+
+      <div class="step-buttons">
+        <button id="walk-back">Back</button>
+        <button id="walk-next">Next</button>
+      </div>
+    </aside>
+
+    <!-- Inside the box -->
+    <div id="box-tabs" role="tablist" hidden>
+      <button role="tab" id="tab-anchor" aria-selected="true">BLE anchor</button>
+      <button role="tab" id="tab-reader" aria-selected="false">RFID reader</button>
+      <button id="open-button">Close it</button>
+    </div>
+
+    <div id="box-labels" hidden>
+      <svg id="leader-lines" aria-hidden="true"></svg>
+      <div id="part-labels"></div>
+
+      <div id="part-card">
+        <div>
+          <b id="part-title"></b>
+          <span id="part-text"></span>
+        </div>
+
+        <figure id="board-picture">
+          <img src="images/board-top.png" alt="The IPS-BLE board seen from above, as designed in Altium">
+          <figcaption>The design in Altium</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- The circuits -->
+    <section id="circuit-panel" aria-label="The circuits" hidden>
+      <div class="circuit-buttons">
+        <div role="tablist">
+          <button role="tab" id="circuit-ble" aria-selected="true">BLE anchor</button>
+          <button role="tab" id="circuit-rfid" aria-selected="false">RFID reader</button>
+        </div>
+        <button id="simulate-button" aria-pressed="false">Simulate</button>
+      </div>
+
+      <div id="circuit-drawing"></div>
+
+      <p id="circuit-part" aria-live="polite">
+        <b id="circuit-part-title"></b>
+        <span id="circuit-part-text"></span>
+      </p>
+
+      <div id="circuit-checks">
+        <h2>Does it work?</h2>
+        <ul id="check-list"></ul>
+        <p id="circuit-note"></p>
+      </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- The order matters: each file uses the ones above it. -->
+    <script src="js/setup.js"></script>
+    <script src="js/animation.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/positioning.js"></script>
+    <script src="js/hall.js"></script>
+    <script src="js/truck.js"></script>
+    <script src="js/signals.js"></script>
+    <script src="js/labels.js"></script>
+    <script src="js/ble.js"></script>
+    <script src="js/rfid.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/overlay.js"></script>
+    <script src="js/drive.js"></script>
+    <script src="js/walk-pictures.js"></script>
+    <script src="js/walk-steps.js"></script>
+    <script src="js/walk.js"></script>
+    <script src="js/box.js"></script>
+    <script src="js/circuit-checks.js"></script>
+    <script src="js/circuit-parts.js"></script>
+    <script src="js/circuits.js"></script>
+    <script src="js/circuit-view.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
