@@ -165,7 +165,7 @@ test('BLE: the battery reaches the ESP32 board only through both converters', ()
   ]);
 });
 
-test('the formulas give the values from the README', () => {
+test('the formulas give the calculated values', () => {
   const isClose = (actual, expected) =>
     assert.ok(Math.abs(actual - expected) < 0.01, `${actual} is not ${expected}`);
 

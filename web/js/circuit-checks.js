@@ -1,5 +1,8 @@
 // The numbers behind the two circuits: does every part get what it needs?
-// The values come from datasheets, always the worst case. The README has the links.
+// The values come from the datasheets, always the worst case:
+//   MAX3232    https://www.ti.com/lit/gpn/max3232
+//   ESP8266EX  https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf
+//   CF-RU5112  https://www.koncept-l.pl/file/16901/chc5112-product-specification-en.pdf
 
 /* ---------- Formulas ---------- */
 

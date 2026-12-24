@@ -542,7 +542,7 @@ function drawReading({ at: [x, y], text }) {
   );
 }
 
-// The whole circuit as SVG. Without `isLive` it is a still picture, for the README.
+// The whole circuit as SVG. Without `isLive` it is a still picture, for docs/.
 function drawCircuit(circuit, { isLive = true } = {}) {
   const [width, height] = circuit.size;
   const names = Object.keys(circuit.parts);

@@ -1,4 +1,4 @@
-// Saves both circuits as pictures for the README. Run with: node tools/draw-circuits.js
+// Saves both circuits as pictures in docs/. Run with: node tools/draw-circuits.js
 
 const fs = require('node:fs');
 const path = require('node:path');
